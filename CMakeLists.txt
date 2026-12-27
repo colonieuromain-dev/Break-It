@@ -17,8 +17,9 @@ juce_add_plugin(BreakIt
     PLUGIN_CODE Brk1
     VST3_CATEGORIES Fx)
 
+juce_add_binary_data(Skin SOURCES Resources/skin.jpg)
 target_sources(BreakIt PRIVATE Source/Plugin.cpp)
 target_compile_definitions(BreakIt PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
 target_link_libraries(BreakIt
-    PRIVATE juce::juce_audio_utils
+    PRIVATE Skin juce::juce_audio_utils
     PUBLIC juce::juce_recommended_config_flags)
